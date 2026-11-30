@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## 1 - 安裝與執行方式
 
-## Getting Started
+本專案使用 Next.js、React 與 TypeScript，請先安裝 Node.js 20.9 以上版本與 npm。
 
-First, run the development server:
+1. 進入專案目錄並安裝相依套件：
+
+   ```bash
+   cd shop-demo
+   npm ci
+   ```
+
+2. 啟動開發伺服器：
+
+   ```bash
+   npm run dev
+   ```
+
+3. 在瀏覽器開啟 [http://localhost:3000](http://localhost:3000)。修改程式碼後，頁面會自動更新。停止伺服器時，請在終端機按下 `Ctrl+C`。
+
+若要以正式環境模式執行，請先建置專案，再啟動伺服器：
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+可使用以下指令執行 ESLint 檢查：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 2 - 資料夾結構與設定檔的設計想法
 
-## Learn More
+#### 專案資料夾配置
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+├── app/
+│   ├── layout.tsx
+│   └── [shop]/
+│       └── page.tsx
+├── components/
+│   ├── Hero.tsx
+│   ├── Services.tsx
+│   └── Contact.tsx
+└── config/
+    ├── index.ts
+    ├── cafe.ts
+    └── plumber.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+#### 設定檔設計想法
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+由於專案結構單純，初步規劃依照各區塊元件的用途切分設定資料，方便管理不同店家的內容：
 
-## Deploy on Vercel
+- **主視覺資料**：供 `Hero` 元件呈現的內容。
+- **服務項目資料**：供 `Services` 元件呈現的內容。
+- **店家資訊**：供頁面下方的 `Contact` 元件呈現的內容。
+- **共用樣式設定**：將整個頁面共用的字體與顏色獨立為一組設定。
+- **Meta 資料**：將頁面的中繼資料獨立為一組設定。
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 3 - 哪些部分使用了 AI 工具？檢查出哪些問題、做了哪些修正？
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+#### AI 工具的使用範圍
+
+1. **理解模板與討論架構**
+   - 因為不熟悉 App Router 的配置，先請 AI 說明 CLI 工具產生的模板與各檔案的用途。
+   - 接著與 AI 討論元件及設定檔的拆分方式，逐步確認自己的想法是否符合 App Router 的常見慣例。
+
+2. **建立首頁與共用元件**
+   - 請 AI 將首頁內容垂直置中，並新增兩顆導向店家頁面的按鈕。
+   - 依照主視覺、服務項目卡片、店家資訊三個區塊建立共用元件。
+   - 建立咖啡店與水電行各自的設定檔，店家內容則請 AI 依照題目情境自由發揮。
+   - 這個階段刻意要求先不添加樣式，方便閱讀程式碼，並優先確認結構是否符合預期。
+
+3. **調整引用路徑與字體設定**
+   - 依照個人習慣，請 AI 將 `../../components` 這類相對路徑改為以 `src` 為基準的 `@/components`。
+   - 移除預設模板在根目錄 `layout.tsx` 引入的字體與相關設定。
+   - 請 AI 為不同店家設定字體，與主題色一起在 `[shop]/page.tsx` 套用：咖啡店使用襯線字體，水電行使用無襯線字體，並要求選擇支援繁體中文的字體。
+
+4. **補上頁面樣式**
+   - 結構確認後，再請 AI 根據大致的設計想法添加樣式 class。
+   - 由於題目不要求精緻的視覺效果，除了主視覺有指定方向，其餘區塊的樣式交由 AI 自由發揮。
+
+#### 檢查發現與處理方式
+
+1. **元件的 props 與設定檔格式耦合**
+   - **發現**：因為一開始沒有指定元件參數的設計方式，AI 統一透過 `data` 傳入整組資料，沒有在 props 中細分欄位。
+   - **判斷與處理**：個人習慣是讓元件參數避免依賴設定檔格式，但考量本專案需求單純，進一步拆分的效益有限，因此暫時保留這個寫法。
+
+2. **字體僅有宣告，沒有實際載入**
+   - **發現**：產出結果只有字體設定的宣告，沒有在專案中實際引入字體檔案。
+   - **目前狀態**：保留現有設定；指定字體是否能正確顯示，仍取決於使用者裝置是否支援。這部分尚未補上字體載入機制。
+
+3. **Next.js 提示網址資料在 Suspense 邊界外被存取**
+   - **發現**：檢查頁面時出現 `Next.js encountered URL data outside of Suspense` 提示。
+   - **查詢與判斷**：查詢並與 AI 討論後，將問題與啟用的 `cacheComponents`、`partialPrefetching` 及頁面對網址參數的依賴一併評估。這個專案的店家內容高度依賴網址參數，目前也沒有需要先行呈現的共用內容，因此暫時沒有採用即時顯示或預先瀏覽的需求。
+   - **修正**：與 AI 討論後，採用 `export const instant = false` 的寫法處理這個提示。
+
+## 4 - 實際花費的時間
+
+根據題目需求開始構思、找圖片、與 AI 討論與共同協作的時間，總共約 2 個小時。
+
+## 5 - 有更多時間的話會做些什麼？
+
+若有更多時間，會優先改善第三小節提到的問題，並進一步了解 SEO 的相關細節：
+
+1. **調整元件參數與設定檔設計**：讓元件參數與設定檔格式解耦，或重新調整設定檔的資料格式，使資料結構與元件的職責更清楚。
+2. **補上字體載入機制**：在專案中實際引入所需字體，減少對使用者裝置既有字體的依賴，讓不同裝置上的呈現更一致。
+3. **深入了解 SEO**：花更多時間理解 SEO 的其他細節，檢視目前的實作，並評估可以進一步改善的地方。
