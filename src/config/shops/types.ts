@@ -8,6 +8,7 @@ export type ServiceItem = {
   title: string;
   description: string;
   image: ShopImage;
+  price?: string;
 };
 
 export type ShopConfig = {

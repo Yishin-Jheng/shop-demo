@@ -32,6 +32,7 @@ export const cafe: ShopConfig = {
         },
         title: "美式咖啡",
         description: "清爽順口，享受咖啡原有的香氣。",
+        price: "50 元／杯",
       },
       {
         id: "latte",
@@ -41,6 +42,7 @@ export const cafe: ShopConfig = {
         },
         title: "拿鐵咖啡",
         description: "濃縮咖啡搭配鮮奶，口感溫潤滑順。",
+        price: "100 元／杯",
       },
       {
         id: "cheesecake",
@@ -50,6 +52,7 @@ export const cafe: ShopConfig = {
         },
         title: "手作起司蛋糕",
         description: "每日少量製作，適合搭配一杯熱咖啡。",
+        price: "150 元／個",
       },
     ],
   },

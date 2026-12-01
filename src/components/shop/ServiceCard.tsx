@@ -23,6 +23,11 @@ export function ServiceCard(props: ServiceCardProps) {
           {data.title}
         </h3>
         <p className="mt-3 leading-relaxed">{data.description}</p>
+        {data.price && (
+          <p className="mt-4 text-lg font-semibold text-(--shop-primary)">
+            {data.price}
+          </p>
+        )}
       </div>
     </article>
   );

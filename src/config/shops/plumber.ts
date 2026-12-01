@@ -33,6 +33,7 @@ export const plumber: ShopConfig = {
         },
         title: "水管修繕",
         description: "檢查漏水原因，協助更換及修復管線。",
+        price: "500 元／次",
       },
       {
         id: "electrical-check",
@@ -51,6 +52,7 @@ export const plumber: ShopConfig = {
         },
         title: "設備安裝",
         description: "協助安裝水龍頭、燈具等居家設備。",
+        price: "專人報價",
       },
     ],
   },
